@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vasp-scout"
+version = "0.1.0"
+description = "Lightweight, dependency-free, read-only inspection of VASP runs and PBS queues"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["vasp", "dft", "pbs", "materials-science", "hpc"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Chemistry",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+
+[project.scripts]
+vasp-scout = "vasp_scout.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/qingqing11100-code/vasp-scout"
+
+[tool.setuptools.packages.find]
+where = ["src"]

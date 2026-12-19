@@ -1,0 +1,8 @@
+SYSTEM = sample
+ENCUT = 520
+ISPIN = 2
+MAGMOM = 4*1.0
+IBRION = 2
+NSW = 100
+ISMEAR = 0
+SIGMA = 0.05

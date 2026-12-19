@@ -1,0 +1,14 @@
+ ENCUT  =  520.0 eV
+ ISPIN  =      2
+ IBRION =      2
+ NSW    =    100
+ Iteration      1(   12)
+  free  energy   TOTEN  =       -123.45678900 eV
+ E-fermi :   4.3210     XC(G=0):  -0.1234
+ number of electron     100.0000000 magnetization       3.5000000
+ Iteration      2(    8)
+  free  energy   TOTEN  =       -123.50000000 eV
+ E-fermi :   4.3000     XC(G=0):  -0.1200
+ number of electron     100.0000000 magnetization       3.4800000
+ reached required accuracy - stopping structural energy minimisation
+ General timing and accounting informations for this job:
