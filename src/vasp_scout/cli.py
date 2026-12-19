@@ -12,7 +12,10 @@ from pathlib import Path
 from . import __version__
 from .parser import find_calc_dirs, parse_qstat, summarise_calc, summarise_qstat
 
-_COLUMNS = ["path", "status", "final_energy_ev", "fermi_ev", "magnetization", "ionic_steps"]
+_COLUMNS = [
+    "path", "status", "final_energy_ev", "fermi_ev", "magnetization",
+    "max_force_ev_per_angstrom", "rms_force_ev_per_angstrom", "ionic_steps",
+]
 
 
 def _cmd_scan(args: argparse.Namespace) -> int:
@@ -39,7 +42,11 @@ def _cmd_scan(args: argparse.Namespace) -> int:
             return 0
         for s in summaries:
             energy = f"{s.final_energy_ev:.6f} eV" if s.final_energy_ev is not None else "-"
-            print(f"{s.status:<24} steps={s.ionic_steps:<4} E={energy:<16} {s.path}")
+            force = (
+                f"Fmax={s.max_force_ev_per_angstrom:.4f} eV/A"
+                if s.max_force_ev_per_angstrom is not None else "Fmax=-"
+            )
+            print(f"{s.status:<24} steps={s.ionic_steps:<4} E={energy:<16} {force:<18} {s.path}")
             for error in s.errors:
                 print(f"    error: {error}")
             for warning in s.warnings:

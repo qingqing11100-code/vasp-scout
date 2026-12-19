@@ -15,6 +15,7 @@ _FLOAT = r"[-+]?(?:\d+\.?\d*|\.\d+)(?:[Ee][-+]?\d+)?"
 _TOTEN_RE = re.compile(rf"free\s+energy\s+TOTEN\s*=\s*({_FLOAT})")
 _FERMI_RE = re.compile(rf"E-fermi\s*:\s*({_FLOAT})")
 _MAG_RE = re.compile(rf"number of electron\s+{_FLOAT}\s+magnetization\s+({_FLOAT})")
+_FORCE_RE = re.compile(rf"FORCES:\s+max atom,\s+RMS\s+({_FLOAT})\s+({_FLOAT})")
 _IONIC_RE = re.compile(r"Iteration\s+(\d+)\(\s*(\d+)\)")
 _PARAM_RE = re.compile(
     r"^\s*(ENCUT|ISPIN|IBRION|NSW|ISMEAR|EDIFFG|LSORBIT|ICHARG)\s*=\s*(\S+)",
@@ -43,6 +44,8 @@ class CalcSummary:
     final_energy_ev: float | None = None
     fermi_ev: float | None = None
     magnetization: float | None = None
+    max_force_ev_per_angstrom: float | None = None
+    rms_force_ev_per_angstrom: float | None = None
     ionic_steps: int = 0
     electronic_steps_last: int | None = None
     parameters: dict[str, str] = field(default_factory=dict)
@@ -75,6 +78,11 @@ def parse_outcar(text: str) -> dict:
     mag = _MAG_RE.findall(text)
     if mag:
         result["magnetization"] = float(mag[-1])
+
+    forces = _FORCE_RE.findall(text)
+    if forces:
+        result["max_force_ev_per_angstrom"] = float(forces[-1][0])
+        result["rms_force_ev_per_angstrom"] = float(forces[-1][1])
 
     iterations = _IONIC_RE.findall(text)
     if iterations:
@@ -181,6 +189,8 @@ def summarise_calc(directory: Path) -> CalcSummary:
         summary.final_energy_ev = parsed.get("final_energy_ev")
         summary.fermi_ev = parsed.get("fermi_ev")
         summary.magnetization = parsed.get("magnetization")
+        summary.max_force_ev_per_angstrom = parsed.get("max_force_ev_per_angstrom")
+        summary.rms_force_ev_per_angstrom = parsed.get("rms_force_ev_per_angstrom")
         summary.ionic_steps = parsed.get("ionic_steps", 0)
         summary.electronic_steps_last = parsed.get("electronic_steps_last")
         summary.parameters = parsed.get("parameters", {})

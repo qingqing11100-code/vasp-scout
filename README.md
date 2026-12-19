@@ -80,6 +80,7 @@ python -m pytest tests/ -q
 ## 路线图 / Roadmap
 
 - [ ] vasprun.xml 解析（能带、DOS 摘要）
+- [x] 最终最大/RMS 原子力汇报
 - [ ] 力收敛曲线导出（max force per ionic step）
 - [ ] Slurm `squeue` 输出支持
 - [ ] 能量对比表（同组计算相对能量排序）

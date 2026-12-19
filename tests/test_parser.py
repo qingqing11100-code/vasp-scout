@@ -21,6 +21,8 @@ def test_parse_outcar():
     assert parsed["final_energy_ev"] == -123.5
     assert parsed["fermi_ev"] == 4.3
     assert parsed["magnetization"] == 3.48
+    assert parsed["max_force_ev_per_angstrom"] == 0.012345
+    assert parsed["rms_force_ev_per_angstrom"] == 0.00321
     assert parsed["ionic_steps"] == 2
     assert parsed["ionic_converged"] is True
     assert parsed["parameters"]["ENCUT"] == "520.0"
@@ -37,6 +39,7 @@ def test_summarise_calc_converged():
     summary = summarise_calc(FIXTURE)
     assert summary.status == "converged"
     assert summary.final_energy_ev == -123.5
+    assert summary.max_force_ev_per_angstrom == 0.012345
     assert summary.warnings == []
 
 

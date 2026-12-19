@@ -10,5 +10,6 @@
   free  energy   TOTEN  =       -123.50000000 eV
  E-fermi :   4.3000     XC(G=0):  -0.1200
  number of electron     100.0000000 magnetization       3.4800000
+ FORCES: max atom, RMS     0.012345    0.003210
  reached required accuracy - stopping structural energy minimisation
  General timing and accounting informations for this job:

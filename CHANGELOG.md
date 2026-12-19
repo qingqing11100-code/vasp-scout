@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0
+
+- Report the final maximum and RMS atomic forces (eV/Angstrom) from OUTCAR
+  in text, JSON and CSV scan output, so relaxation quality can be judged
+  without opening each OUTCAR.
+
 ## 0.1.0
 
 First public release.
